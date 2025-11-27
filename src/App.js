@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import RouletteWheel from './RouletteWheel';
 import Login from './Login';
 import './App.css';
