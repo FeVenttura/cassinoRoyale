@@ -1,0 +1,174 @@
+/* RouletteWheel.css - Versão Final Polida */
+
+/* Layout Principal */
+.desktop-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr 300px; /* Coluna da direita um pouco maior */
+    gap: 2rem;
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    padding: 1rem 3rem;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Painéis (Cards) */
+.panel {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 2rem; /* Mais espaçamento interno */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    height: fit-content;
+}
+
+/* --- ESQUERDA --- */
+.col-left { gap: 1.5rem; }
+
+.balance-display {
+    background: linear-gradient(to right, #1e3a8a, #172554);
+    border: 1px solid #3b82f6;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.balance-display .label { color: #bfdbfe; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+.balance-display .value { color: #fff; font-size: 3rem; font-weight: 800; margin-top: 5px; text-shadow: 0 0 15px rgba(59, 130, 246, 0.6); }
+.balance-display .value.low { color: #f87171; text-shadow: 0 0 15px rgba(248, 113, 113, 0.6); }
+
+.section-header {
+    color: #f3f4f6;
+    border-left: 5px solid #f59e0b;
+    padding-left: 15px;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Abas */
+.tabs-container { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
+.tabs-container button {
+    flex: 1;
+    background: #1f2937;
+    color: #9ca3af;
+    border: 1px solid #374151;
+    padding: 12px 5px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+.tabs-container button:hover { background: #374151; color: white; }
+.tabs-container button.active { background: #f59e0b; color: #111827; border-color: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+
+/* CORREÇÃO DO INPUT DE NÚMERO */
+.selection-area { margin-bottom: 25px; min-height: 80px; display: flex; align-items: center; }
+
+.big-input {
+    width: 100%;
+    height: 60px; /* Altura fixa maior */
+    background: #1f2937;
+    border: 2px solid #4b5563;
+    color: white;
+    text-align: center;
+    font-size: 1.5rem; /* Fonte maior */
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+.big-input:focus { border-color: #f59e0b; outline: none; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1); }
+.big-input::placeholder { color: #6b7280; font-size: 1.2rem; font-weight: normal; }
+
+.btn-group { display: flex; gap: 10px; width: 100%; }
+.btn-group.vertical { flex-direction: column; gap: 10px; }
+
+.opt-btn {
+    flex: 1; padding: 16px; background: #1f2937; border: 1px solid #4b5563;
+    color: #e5e7eb; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 1rem;
+}
+.opt-btn:hover { border-color: #f59e0b; color: white; }
+.opt-btn.active { background: #f59e0b; color: #111827; border-color: #f59e0b; font-weight: 800; }
+.opt-btn.red.active { background: #dc2626; color: white; border-color: #dc2626; }
+.opt-btn.black.active { background: #000; color: white; border-color: #fff; }
+
+.bet-amount { position: relative; margin-bottom: 20px; }
+.bet-amount .currency { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-weight: bold; font-size: 1.2rem; }
+.bet-amount input {
+    width: 100%; padding: 18px 18px 18px 40px; background: #1f2937;
+    border: 2px solid #4b5563; color: white; font-size: 1.3rem; font-weight: bold; border-radius: 10px; box-sizing: border-box;
+}
+.bet-amount input:focus { border-color: #f59e0b; outline: none; }
+
+.spin-button {
+    width: 100%; padding: 20px; background: linear-gradient(to bottom, #f59e0b, #d97706);
+    border: none; border-radius: 10px; color: white; font-weight: 900; font-size: 1.4rem;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer; box-shadow: 0 5px 0 #92400e; transition: transform 0.1s;
+}
+.spin-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+.spin-button:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.spin-button:disabled { background: #4b5563; color: #9ca3af; cursor: not-allowed; box-shadow: none; }
+
+/* --- MEIO: ROLETA (INTACTA) --- */
+.col-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wheel-wrapper { position: relative; width: 450px; height: 450px; filter: drop-shadow(0 0 30px rgba(0,0,0,0.8)); }
+.pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); color: #f59e0b; font-size: 45px; z-index: 50; filter: drop-shadow(0 4px 4px black); }
+.wheel { width: 100%; height: 100%; border-radius: 50%; background: #000; border: 12px solid #1f2937; position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wheel-segment { position: absolute; width: 100%; height: 100%; clip-path: polygon(50% 50%, 100% 45.75%, 100% 54.25%); display: flex; justify-content: center; align-items: center; top: 0; left: 0; }
+.wheel-number { position: absolute; left: 88%; transform: rotate(90deg); color: white; font-weight: 700; font-size: 16px; text-shadow: 1px 1px 2px black; }
+.wheel-center-decoration { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 55px; height: 55px; background: radial-gradient(circle, #f59e0b, #b45309); border-radius: 50%; border: 5px solid #1f2937; z-index: 10; box-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
+.result-badge { margin-top: 3rem; text-align: center; min-height: 100px; }
+.status-text { color: #6b7280; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 1rem; animation: pulse 2s infinite; }
+.result-content { display: flex; flex-direction: column; align-items: center; }
+.res-label { font-size: 1rem; color: #9ca3af; margin-bottom: 10px; letter-spacing: 4px; text-transform: uppercase; }
+.res-number { font-size: 4.5rem; font-weight: 900; line-height: 1; filter: drop-shadow(0 0 10px currentColor); }
+.res-number.red { color: #ef4444; }
+.res-number.black { color: #f3f4f6; }
+.res-number.green { color: #22c55e; }
+
+/* --- DIREITA (AUMENTADA) --- */
+.col-right { gap: 2rem; }
+.chart-panel { min-height: 200px; } /* Aumentei a altura */
+.chart-container { height: 160px; width: 100%; position: relative; }
+
+/* Aumentando fontes da direita */
+.rules-panel h4, .chart-panel h4 { margin: 0 0 15px 0; color: #9ca3af; font-size: 1rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #374151; padding-bottom: 10px; letter-spacing: 1px; }
+.rules-panel ul { padding: 0; margin: 0; list-style: none; }
+.rules-panel li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #374151; color: #e5e7eb; font-size: 1.1rem; } /* Fonte maior */
+.rules-panel .gold { color: #f59e0b; font-weight: 800; font-size: 1.2rem; }
+.info-note { margin-top: 20px; font-size: 0.9rem; color: #9ca3af; font-style: italic; line-height: 1.5; border-top: 1px solid #374151; padding-top: 10px; }
+
+/* --- NOTIFICAÇÕES (MAIORES E MAIS BONITAS) --- */
+.toast-notification {
+    position: fixed; top: 30px; right: 30px; background: #1f2937;
+    padding: 25px 35px; /* Bem maior */
+    border-radius: 12px; color: white; border-left: 8px solid; z-index: 1000;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    font-size: 1.4rem; /* Texto grande */
+    font-weight: 700;
+    display: flex; align-items: center; gap: 15px;
+    animation: slideIn 0.4s ease-out;
+}
+.toast-notification.win { border-color: #22c55e; background: linear-gradient(to right, #14532d, #1f2937); }
+.toast-notification.loss { border-color: #ef4444; background: linear-gradient(to right, #7f1d1d, #1f2937); }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 2000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
+.modal-content { background: #111827; padding: 4rem; border-radius: 20px; text-align: center; border: 2px solid #374151; box-shadow: 0 0 50px rgba(239, 68, 68, 0.2); }
+.modal-content h1 { color: #ef4444; margin-bottom: 1.5rem; font-size: 3rem; text-transform: uppercase; }
+.modal-content p { color: #d1d5db; font-size: 1.5rem; margin-bottom: 2rem; }
+.modal-content button { padding: 15px 40px; background: #f59e0b; border: none; border-radius: 10px; font-weight: bold; font-size: 1.2rem; cursor: pointer; color: #111827; }
+
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+@media (max-width: 1200px) {
+    .desktop-grid { grid-template-columns: 1fr; height: auto; }
+    .col-left, .col-right { width: 100%; max-width: 600px; margin: 0 auto; }
+    .wheel-wrapper { margin: 4rem auto; }
+}

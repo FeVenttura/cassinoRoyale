@@ -1,0 +1,23 @@
+/* index.css */
+:root {
+  --bg-dark: #0b1120;       /* Azul quase preto */
+  --panel-bg: #1e293b;      /* Cinza azulado para painéis */
+  --primary: #3b82f6;       /* Azul vibrante */
+  --accent: #f59e0b;        /* Ouro */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden; /* Evita rolagem horizontal acidental */
+}
+
+/* Scrollbar personalizada e discreta */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
