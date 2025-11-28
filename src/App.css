@@ -1,76 +1,13 @@
+/* App.css - Header Ajustado e Banca Chamativa */
 .App {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: #0b1120;
 }
 
 .app-header {
-  height: 60px;
-  background: rgba(15, 23, 42, 0.9);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 2rem;
-  flex-shrink: 0;
-}
-
-.logo {
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: 1px;
-  color: #fff;
-}
-
-.version {
-  color: #64748b;
-  font-size: 0.8rem;
-}
-
-.game-wrapper {
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  max-width: 1600px;
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
-}
-/* Adicione ou atualize isso no App.css */
-.app-header {
-  height: 80px; /* Mais alto */
-  background: #0f172a;
-  border-bottom: 2px solid #1e293b;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 3rem;
-  flex-shrink: 0;
-}
-
-.logo {
-  font-weight: 900;
-  font-size: 1.8rem; /* AUMENTADO */
-  letter-spacing: 2px;
-  color: #f59e0b; /* Dourado */
-  text-transform: uppercase;
-  text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
-}
-
-.version { color: #64748b; font-weight: 600; }
-/* App.css */
-
-.App {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #0b1120; /* Garante fundo escuro global */
-}
-
-.app-header {
-  height: 80px;
+  height: 90px; /* Um pouco mais alto */
   background: #0f172a;
   border-bottom: 2px solid #1e293b;
   display: flex;
@@ -79,18 +16,58 @@
   padding: 0 3rem;
   flex-shrink: 0;
   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  position: relative; /* Importante para centralizar a banca */
 }
 
 .logo {
   font-weight: 900;
-  font-size: 1.8rem;
-  letter-spacing: 2px;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
   color: #f59e0b;
   text-transform: uppercase;
   text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
 }
 
-/* Container para alinhar nome + botão */
+/* BANCA DA CASA - AGORA CHAMATIVA E CENTRALIZADA */
+.house-bank-display {
+    position: absolute; /* Centralização absoluta */
+    left: 50%;
+    transform: translateX(-50%);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    padding: 8px 40px;
+    border-radius: 12px;
+    
+    /* Borda Dourada Neon */
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), inset 0 0 10px rgba(245, 158, 11, 0.1);
+    
+    z-index: 10;
+}
+
+.bank-label {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.bank-value {
+    font-size: 1.8rem; /* Maior */
+    font-weight: 900;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Restante do Header */
 .header-right {
     display: flex;
     align-items: center;
@@ -109,16 +86,15 @@
     text-transform: uppercase;
 }
 
-/* Botão de Logout Estiloso */
 .btn-logout {
     background: transparent;
-    border: 1px solid #ef4444; /* Borda vermelha */
+    border: 1px solid #ef4444;
     color: #ef4444;
     padding: 8px 20px;
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     transition: all 0.2s ease;
 }
@@ -133,6 +109,5 @@
   flex-grow: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
   width: 100%;
 }

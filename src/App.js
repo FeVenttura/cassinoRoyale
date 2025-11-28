@@ -4,36 +4,61 @@ import Login from './Login';
 import './App.css';
 
 function App() {
-  // 1. Inicializamos o estado buscando no localStorage primeiro
-  const [user, setUser] = useState(() => {
-    return localStorage.getItem('casinoUser'); 
+  // 1. Usuário
+  const [user, setUser] = useState(() => localStorage.getItem('casinoUser'));
+
+  // 2. Saldos
+  const [playerBalance, setPlayerBalance] = useState(1000);
+  const [houseBalance, setHouseBalance] = useState(1000000);
+
+  // 3. HISTÓRICO GLOBAL (Novo)
+  // Carrega do localStorage ou inicia vazio
+  const [globalHistory, setGlobalHistory] = useState(() => {
+    const saved = localStorage.getItem('casinoGlobalHistory');
+    return saved ? JSON.parse(saved) : [];
   });
 
-  // Função para entrar
-  const handleLogin = (username) => {
-    setUser(username);
-    // 2. Salvamos no navegador ao logar
-    localStorage.setItem('casinoUser', username);
+  // Função para adicionar um registro ao histórico
+  const addHistoryLog = (logData) => {
+    const newLog = {
+      id: Date.now(),
+      user: user, // Vincula ao usuário atual
+      date: new Date().toLocaleString('pt-BR'),
+      ...logData
+    };
+    
+    const updatedHistory = [newLog, ...globalHistory];
+    setGlobalHistory(updatedHistory);
+    localStorage.setItem('casinoGlobalHistory', JSON.stringify(updatedHistory));
   };
 
-  // Função para sair
+  const handleLogin = (username) => {
+    setUser(username);
+    localStorage.setItem('casinoUser', username);
+    setPlayerBalance(1000);
+    setHouseBalance(1000000);
+  };
+
   const handleLogout = () => {
     setUser(null);
-    // 3. Removemos do navegador ao sair
     localStorage.removeItem('casinoUser');
   };
 
-  // Se não tiver usuário, mostra Login
   if (!user) {
     return <Login onLogin={handleLogin} />;
   }
 
-  // Se tiver usuário, mostra o Jogo
   return (
     <div className="App">
       <header className="app-header">
         <div className="logo">🎰 A CASA SEMPRE GANHA</div>
         
+        {/* BANCA DA CASA */}
+        <div className="house-bank-display">
+            <span className="bank-label">Banca da Casa</span>
+            <span className="bank-value">${houseBalance.toLocaleString()}</span>
+        </div>
+
         <div className="header-right">
             <div className="version">
                 Olá, <span className="user-highlight">{user}</span>
@@ -45,7 +70,14 @@ function App() {
       </header>
       
       <main className="game-wrapper">
-        <RouletteWheel />
+        <RouletteWheel 
+            playerBalance={playerBalance} 
+            setPlayerBalance={setPlayerBalance}
+            setHouseBalance={setHouseBalance}
+            // Passamos a função de log e o histórico filtrado para o usuário
+            addHistoryLog={addHistoryLog}
+            userHistory={globalHistory.filter(log => log.user === user)}
+        />
       </main>
     </div>
   );
